@@ -25,6 +25,8 @@ st.set_page_config(
     initial_sidebar_state="auto",
 )
 
+VIDEO_URL = "https://youtu.be/TrqG8D97Vzs"  # Video de sustentación (YouTube, no listado)
+
 NOMBRES_METODO = {"discos": "Discos", "arandelas": "Arandelas", "cascarones": "Cascarones"}
 ETIQUETA_EJE = {"discos": "y", "arandelas": "y", "cascarones": "x"}
 FORMULAS = {
@@ -348,6 +350,14 @@ st.sidebar.toggle(
     value=False,
     key="tema_oscuro",
     help="Cambia entre papel claro y taller nocturno.",
+)
+
+st.sidebar.html('<p class="rotulo">Proyecto</p>')
+st.sidebar.link_button(
+    "Video de sustentación",
+    VIDEO_URL,
+    icon=":material/play_circle:",
+    help="Abre el video del proyecto en YouTube.",
 )
 
 tema = "oscuro" if st.session_state.get("tema_oscuro") else "claro"
